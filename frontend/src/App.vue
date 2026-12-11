@@ -78,6 +78,7 @@ const navItems = [
   { label: "事件处理", path: "/event" },
   { label: "聚合分析", path: "/summary" },
   { label: "阈值监控", path: "/threshold" },
+  { label: "发布审核领取", path: "/threshold-claim" },
   { label: "导出报告", path: "/export" },
 ]
 </script>

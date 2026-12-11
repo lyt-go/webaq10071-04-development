@@ -1,5 +1,6 @@
 import { MODULE_BY_KEY } from '@/data/modules'
 import { allRows, listRows, resetRows, saveRows } from '@/data/local-store'
+import { resetThresholdVisitData } from '@/data/threshold-visit-store'
 import type { ActionResult, EntryRow, ModuleMeta, OverviewResult, PageResult } from '@/data/types'
 import { domainFor } from '@/domain'
 
@@ -81,6 +82,10 @@ export function runAction(key: string, id: number, action: string): ActionResult
 
 export function resetModule(key: string): PageResult {
   resetRows(key)
+  // 阈值监控的双访问验收场景与通用清单同属该模块，重置时一并回到初始场景。
+  if (key === 'threshold') {
+    resetThresholdVisitData()
+  }
   return listEntries(key)
 }
 
@@ -324,6 +329,7 @@ export function batchResetAll(): void {
   for (const meta of MODULE_BY_KEY.values()) {
     resetRows(meta.key)
   }
+  resetThresholdVisitData()
 }
 
 // ========== 增强导出 ==========

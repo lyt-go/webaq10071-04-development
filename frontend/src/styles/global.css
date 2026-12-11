@@ -262,3 +262,16 @@ h2 {
 .fail-tag { background: #fed7d7; color: #9b2c2c; padding: 2px 8px; border-radius: 999px; font-size: 11px; }
 .warn-tag { background: #feebc8; color: #9a4b00; padding: 2px 8px; border-radius: 999px; font-size: 11px; }
 .head-meta { color: var(--muted); font-size: 12px; }
+
+/* 双访问阈值验收：慢的一轮 / 快的一轮角色标签（时序图、验收卡片、领取回执共用） */
+.tv-role {
+  display: inline-block;
+  width: fit-content;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.tv-role.role-slow { background: #fed7d7; color: #9b2c2c; }
+.tv-role.role-fast { background: #c6f6d5; color: #1b5e21; }
